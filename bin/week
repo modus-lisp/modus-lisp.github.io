@@ -34,13 +34,15 @@ spec() { [ "$1" = "$SELF" ] || return 0; printf -- '-- . '; for p in "${CRIER_PA
 die()   { printf 'week: %s\n' "$*" >&2; exit 1; }
 usage() { awk 'NR>1 && /^#/ {sub(/^# ?/, ""); print; next} NR>1 {exit}' "${BASH_SOURCE[0]}"; exit "${1:-0}"; }
 
-# Published repositories only: a clone with no origin is work the author has not
-# put anywhere yet (ferry and winnow, week of 2026-11-14), and a public ledger has
-# no business counting it.  unpublished() names them, so the omission is visible.
+# The organisation's repositories only: a clone whose origin is not
+# github.com/modus-lisp is not this ledger's to count.  unpublished() lists the
+# skipped clones on the terminal, so the omission is visible to whoever runs this.
+in_org() { case "$(git -C "$1" remote get-url origin 2>/dev/null)" in
+             *github.com[:/]modus-lisp/*) return 0 ;; *) return 1 ;; esac; }
 repos() {
   for d in "$ROOT"/*/; do
     r=$(basename "$d"); [ -e "$d/.git" ] || continue
-    [ -n "$(git -C "$d" remote get-url origin 2>/dev/null)" ] || continue
+    in_org "$d" || continue
     echo "$r"
   done
 }
@@ -213,13 +215,13 @@ uncloned() {
   return 0
 }
 
-# Clones with no origin: skipped by repos(), listed here so nobody wonders why.
+# Clones outside the organisation: skipped by repos(), listed here so nobody wonders why.
 unpublished() {
   local any="" d r
   for d in "$ROOT"/*/; do
     r=$(basename "$d"); [ -e "$d/.git" ] || continue
-    [ -n "$(git -C "$d" remote get-url origin 2>/dev/null)" ] && continue
-    [ -n "$any" ] || { printf '\nNOT COUNTED ABOVE — cloned here, but unpublished (no origin):\n'; any=1; }
+    in_org "$d" && continue
+    [ -n "$any" ] || { printf '\nNOT COUNTED ABOVE — cloned here, but not in the organisation:\n'; any=1; }
     printf '  %s\n' "$r"
   done
 }
