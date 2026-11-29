@@ -5,8 +5,16 @@
   <link href="https://modus-lisp.github.io/feed.xml" rel="self"/>
   <link href="https://modus-lisp.github.io/"/>
   <id>https://modus-lisp.github.io/</id>
-  <updated>2026-11-21T00:00:00Z</updated>
+  <updated>2026-11-28T00:00:00Z</updated>
   <author><name>ynniv</name></author>
+  <entry>
+    <title>№38 — A PowerBook, for real</title>
+    <link href="https://modus-lisp.github.io/issues/2026-11-28/"/>
+    <id>https://modus-lisp.github.io/issues/2026-11-28/</id>
+    <updated>2026-11-28T00:00:00Z</updated>
+    <summary>Modus boots on a real PowerBook G4 over the network and serves SSH, and runs a desk with 3D on a real ThinkPad T420. One file runs on Windows, Linux and macOS; the browser build learns WebAssembly; threads across the org stop sharing state. The busiest week yet: 737 commits.</summary>
+    <link rel="alternate" type="text/markdown" href="https://modus-lisp.github.io/issues/2026-11-28/index.md"/>
+  </entry>
   <entry>
     <title>№37 — Twelve PCs, one Quadra</title>
     <link href="https://modus-lisp.github.io/issues/2026-11-21/"/>

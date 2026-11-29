@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A PowerBook, for real — This Week in Modus №38</title>
+<meta name="description" content="This Week in Modus, 21–27 November 2026: Modus boots on a real PowerBook G4 over the network and serves SSH from it, and runs a desk on a real ThinkPad T420. One file, modus.com, runs on Windows, Linux and macOS. The web build gains a WebAssembly translator, an Apple TV joins the targets, glass drops its McCLIM desktop, and threads across the org stop sharing state.">
+<meta property="og:title" content="A PowerBook, for real — This Week in Modus №38">
+<meta property="og:description" content="21–27 November 2026: a Lisp listener on a real PowerBook G4, a desk on a real ThinkPad, and one file that runs on Windows, Linux and macOS.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&family=Newsreader:opsz,wght@6..72,300..600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/crier.css">
+  <link rel="alternate" type="application/atom+xml" title="This Week in Modus" href="https://modus-lisp.github.io/feed.xml">
+  <link rel="alternate" type="text/markdown" href="index.md">
+  <meta property="og:url" content="https://modus-lisp.github.io/issues/2026-11-28/">
+  <meta property="og:site_name" content="crier — This Week in Modus">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:image" content="https://modus-lisp.github.io/assets/og/card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://modus-lisp.github.io/assets/og/card.png">
+  <meta property="article:published_time" content="2026-11-28T00:00:00Z">
+  <meta property="article:section" content="This Week in Modus">
+  <meta name="twitter:label1" content="Commits">
+  <meta name="twitter:data1" content="737">
+  <meta name="twitter:label2" content="Repositories">
+  <meta name="twitter:data2" content="43">
+</head>
+<body>
+<div class="page">
+
+  <div class="sitebar">
+    <a class="brand" href="../../">crier</a>
+    <nav><a href="../">Issues</a><a href="https://github.com/modus-lisp">GitHub</a></nav>
+  </div>
+
+  <header class="mast">
+    <div class="kicker">
+      <span>This Week in Modus &mdash; &#8470;&nbsp;38</span>
+      <span>&middot;</span>
+      <span>21&ndash;27 November 2026</span>
+      <span>&middot;</span>
+      <span><b>737 commits</b> &middot; 43 of 69 repos</span>
+    </div>
+    <h1>A PowerBook,<br>for <span class="lo">real</span></h1>
+    <hr class="rule-fire">
+    <p class="standfirst">The last two issues were about emulated machines. This one has two real
+    ones. On Wednesday a 12-inch PowerBook G4 booted Modus over the network from a Pi, reached a
+    Lisp listener on its own screen, and served SSH. All week a ThinkPad T420 went from colour
+    bars drawn through its own video BIOS to a desk on UEFI at the panel&rsquo;s native
+    resolution, with 3D. Around them, one file learned to run on Windows, Linux and macOS, the
+    browser build learned WebAssembly, and an Apple TV joined the list. At 737 commits, this is
+    the busiest week the archive has counted.</p>
+
+    <div class="tally">
+      <div><span class="n">737</span><span class="l">Commits</span></div>
+      <div><span class="n">43</span><span class="l">Repositories</span></div>
+      <div><span class="n">3</span><span class="l">New this week</span></div>
+      <div><span class="n">2</span><span class="l">Real machines</span></div>
+    </div>
+  </header>
+
+  <section>
+    <div class="sec-head">
+      <span class="sec-eyebrow"><em>modus</em> &nbsp;/&nbsp; 1488da43 &nbsp;/&nbsp; 25 November</span>
+      <h2>First light on a PowerBook</h2>
+    </div>
+
+    <figure class="plate">
+      <img src="../../assets/img/powerbook-g4-2026-11-25.jpg" width="1400" height="1050"
+           alt="The lower edge of a PowerBook G4's screen and its keyboard. On the screen, a window titled Lisp reads: glass listener -- Common Lisp, in the image the desktop; then the prompt CL-USER> and a cursor.">
+      <figcaption><b>A Lisp listener on a PowerBook G4.</b> glass&rsquo;s window manager and
+      listener on the laptop&rsquo;s own screen, netbooted from a Pi, with no Mac OS anywhere.
+      <span class="prov">photograph by the author, 25 November 2026</span></figcaption>
+    </figure>
+
+    <p>The PowerPC port began on the 23rd in emulation: QEMU&rsquo;s <code>mac99</code>, with Open
+    Firmware loading Modus from an HFS disk and no Mac OS. Two days later came the commit titled
+    <em>first real-hardware boot</em>: a 12-inch PowerBook G4, a 7447A with 256&nbsp;MB, netbooted
+    from a Pi over TFTP to glass.wm with a Lisp listener.</p>
+
+    <p>The first attempt from DVD reached the desk and died in <code>BIGNUM-ASH</code> on an
+    overwritten object. Apple&rsquo;s Open Firmware leaves its devices running: the USB
+    controller was still writing its status block every millisecond into memory at the top of
+    RAM, which on a 256&nbsp;MB machine is where Modus keeps its heap. The fix is the call Linux
+    makes for the same reason, telling the firmware to quiesce before Modus takes the MMU. Hours
+    later, a driver for the PowerBook&rsquo;s Ethernet chip brought up the same SSH server the PC
+    images run, big-endian, beside the desk.</p>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <span class="sec-eyebrow"><em>modus</em>, <em>vessel</em>, <em>kiln</em> &nbsp;/&nbsp; 21&ndash;27 November</span>
+      <h2>A ThinkPad, start to finish</h2>
+    </div>
+
+    <p>The ThinkPad T420 is the other real machine, and its week reads in order. On the 21st,
+    bare i386 gained <code>PM_BIOS</code>, a way to call any BIOS interrupt from Lisp. The
+    author&rsquo;s photograph that morning shows colour bars on the laptop&rsquo;s own panel: the
+    real Intel video BIOS answered, EDID reported 1366&times;768, and <code>vbe-init</code> set a
+    mode. Then came a desk, a driver for the laptop&rsquo;s Intel Ethernet PHY, a log written to
+    its disk, and a profile that cut the desk&rsquo;s start from 34 seconds to 5.7. Then the move
+    to x86-64 on UEFI: the desk on UEFI&rsquo;s framebuffer, the panel&rsquo;s native resolution,
+    and by the 26th, 3D, video and the whole screen. kiln&rsquo;s test rig drives it with a Pi Zero
+    posing as its USB keyboard and mouse.</p>
+
+    <p>Bare x86-64 grew up alongside: a working runtime JIT, a clock, a big heap with a stack
+    guard, and saved cores that boot from the EFI system partition.</p>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <span class="sec-eyebrow"><em>modus</em>, <em>dist</em> &nbsp;/&nbsp; 23&ndash;26 November</span>
+      <h2>One file, three systems</h2>
+    </div>
+
+    <p><code>modus.com</code> is an Actually Portable Executable in Cosmopolitan&rsquo;s fat
+    form. Windows runs it as a program. A Unix shell runs the same bytes as a script, which picks
+    the Linux or the macOS image out of the file by <code>uname</code>, caches it, and runs it.
+    With all three inside, compressed, it was 49.3&nbsp;MB. Underneath it, Windows became a host:
+    a PE32+ writer in the builder, a Windows CLI, and <code>W32-CALL</code>, any Windows function
+    from Lisp. dist published binaries every day from the 23rd. On the 28th, after this span,
+    <code>modus.com</code> was withdrawn from the releases in favour of a zip.</p>
+
+    <p>The other ends moved too. The phone&rsquo;s host now runs on an Apple TV, with the remote
+    driving the desk as a keyboard. The browser build gained a WebAssembly translator: hot
+    functions go from Modus bytecode to Wasm modules, with calls staying inside Wasm. Its first
+    cut sent every call through JavaScript and was three to five times slower than the
+    JavaScript translator it replaced. On Sunday the author listed what runs: <em>linux, windows,
+    mac, ios, watchos, android; bare 386, bare x64, bare aarch64, bare 68k (no gui); supported
+    but less tested: ppc, riscv, arm32</em>.</p>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <span class="sec-eyebrow"><em>bobbin</em>, <em>cl-tor</em>, <em>cl-consensus</em>, <em>glass</em> &nbsp;/&nbsp; 25&ndash;27 November</span>
+      <h2>Share nothing</h2>
+    </div>
+
+    <p>On Modus, threads share no state: a thread&rsquo;s objects live in its own region, and the
+    runtime refuses a store that would let another thread reach one. <b>bobbin</b>, new this
+    week, carved out of cl-transport with its history, brings that model to every Lisp, with
+    actors, channels and an owner loop, and messages that are always copied. On SBCL they are
+    copied too, so a sharing bug shows up where it is easy to debug. The libraries took it up at
+    once. cl-deposits runs every node on one owner thread, cl-consensus&rsquo;s network pump
+    became bobbin&rsquo;s owner loop, and cl-tor gave its directory one owner, then hosted onion
+    services and checked its client against the live Tor network. cl-consensus now accepts a
+    Bitcoin peer over its own onion service.</p>
+
+    <p>Two more libraries were carved out the same way. <b>comb</b> is shuttle&rsquo;s regex
+    engine, graded against test262, now with cl-ppcre&rsquo;s API beside its ECMAScript one.
+    Its working name was <em>two-problems</em>. <b>cl-smb</b>, an SMB 2 and 3 client, was written
+    from Microsoft&rsquo;s published specifications. And <b>glass</b> deleted its McCLIM desktop:
+    18,513 lines in one commit, leaving its own window manager, glass.wm, as the desktop.</p>
+  </section>
+
+
+  <footer>
+    <p><strong>Method.</strong> Commits by <em>author</em> date, 21 to 27 November 2026, across the
+    69 repositories cloned from the modus-lisp organisation, counting each repository&rsquo;s
+    default branch as the union of the local branch and <code>origin/</code>. Produced with
+    <code>bin/week 2026-11-28 --log</code>, which now counts only repositories in the
+    organisation. bobbin carries one commit of this week from cl-transport&rsquo;s history, and
+    it is counted once, so the total is 737, not the 738 the tool reports. 110 commits on
+    unmerged branches are not counted. The PowerBook G4 and the ThinkPad T420 are real machines;
+    the earlier PowerPC boots were in QEMU. Figures are the repositories&rsquo; own, from commit
+    bodies.</p>
+    <p><strong>Outside the log.</strong> The author&rsquo;s nostr notes were read with
+    <code>bin/notes 2026-11-28</code>: the photograph of the PowerBook, the T420&rsquo;s colour bars
+    and the list of platforms are from them. This issue went out on Sunday, a day late.</p>
+    <p><a href="../">&larr; All issues</a> &middot; <a href="../../">crier</a></p>
+  </footer>
+
+</div>
+</body>
+</html>
