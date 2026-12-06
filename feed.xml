@@ -5,8 +5,16 @@
   <link href="https://modus-lisp.github.io/feed.xml" rel="self"/>
   <link href="https://modus-lisp.github.io/"/>
   <id>https://modus-lisp.github.io/</id>
-  <updated>2026-11-28T00:00:00Z</updated>
+  <updated>2026-12-05T00:00:00Z</updated>
   <author><name>ynniv</name></author>
+  <entry>
+    <title>№39 — No Swift, no Xcode</title>
+    <link href="https://modus-lisp.github.io/issues/2026-12-05/"/>
+    <id>https://modus-lisp.github.io/issues/2026-12-05/</id>
+    <updated>2026-12-05T00:00:00Z</updated>
+    <summary>kiln builds Modus’s iPhone, Apple Watch and Apple TV apps with no Swift and no Apple tools. Every repository’s tests move to Lisp and into CI. Modus writes its own SEV-SNP launch firmware, builds its releases inside an attested machine, and boots a Psion. 407 commits.</summary>
+    <link rel="alternate" type="text/markdown" href="https://modus-lisp.github.io/issues/2026-12-05/index.md"/>
+  </entry>
   <entry>
     <title>№38 — A PowerBook, for real</title>
     <link href="https://modus-lisp.github.io/issues/2026-11-28/"/>

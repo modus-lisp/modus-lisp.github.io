@@ -4,7 +4,7 @@
   "home": "https://modus-lisp.github.io/",
   "feed": "https://modus-lisp.github.io/feed.xml",
   "generated_from": "the site's own HTML, by bin/mirror",
-  "count": 38,
+  "count": 39,
   "issues": [
     {
       "number": 1,
@@ -423,6 +423,17 @@
       "repos": 43,
       "url": "https://modus-lisp.github.io/issues/2026-11-28/",
       "markdown": "https://modus-lisp.github.io/issues/2026-11-28/index.md"
+    },
+    {
+      "number": 39,
+      "date": "2026-12-05",
+      "span": "28 November \u2013 4 December 2026",
+      "title": "No Swift, no Xcode",
+      "summary": "kiln builds Modus\u2019s iPhone, Apple Watch and Apple TV apps with no Swift and no Apple tools. Every repository\u2019s tests move to Lisp and into CI. Modus writes its own SEV-SNP launch firmware, builds its releases inside an attested machine, and boots a Psion. 407 commits.",
+      "commits": 407,
+      "repos": 68,
+      "url": "https://modus-lisp.github.io/issues/2026-12-05/",
+      "markdown": "https://modus-lisp.github.io/issues/2026-12-05/index.md"
     }
   ]
 }
