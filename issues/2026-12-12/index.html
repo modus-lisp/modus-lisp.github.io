@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No machine is foreign — This Week in Modus №40</title>
+<meta name="description" content="This Week in Modus, 5–11 December 2026: Modus boots a real Palm Tungsten|E2 into a desk of nine applications under the pen, and stage, a new game engine, runs in VR as a Meta Quest 2's own app. The ThinkPad joins WiFi on its own driver, Windows apps get Windows' own controls, the ANSI gate turns out to have been hollow and is now passed in full, and apothecary syncs a cryptocurrency's mainnet in Lisp. The busiest week yet: 799 commits.">
+<meta property="og:title" content="No machine is foreign — This Week in Modus №40">
+<meta property="og:description" content="5–11 December 2026: a real Palm Tungsten|E2, VR on a Quest 2, WiFi on a ThinkPad, and the whole ANSI suite, honestly.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&family=Newsreader:opsz,wght@6..72,300..600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/crier.css">
+  <link rel="alternate" type="application/atom+xml" title="This Week in Modus" href="https://modus-lisp.github.io/feed.xml">
+  <link rel="alternate" type="text/markdown" href="index.md">
+  <meta property="og:url" content="https://modus-lisp.github.io/issues/2026-12-12/">
+  <meta property="og:site_name" content="crier — This Week in Modus">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:image" content="https://modus-lisp.github.io/assets/og/card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://modus-lisp.github.io/assets/og/card.png">
+  <meta property="article:published_time" content="2026-12-12T00:00:00Z">
+  <meta property="article:section" content="This Week in Modus">
+  <meta name="twitter:label1" content="Commits">
+  <meta name="twitter:data1" content="799">
+  <meta name="twitter:label2" content="Repositories">
+  <meta name="twitter:data2" content="21">
+</head>
+<body>
+<div class="page">
+
+  <div class="sitebar">
+    <a class="brand" href="../../">crier</a>
+    <nav><a href="../">Issues</a><a href="https://github.com/modus-lisp">GitHub</a></nav>
+  </div>
+
+  <header class="mast">
+    <div class="kicker">
+      <span>This Week in Modus &mdash; &#8470;&nbsp;40</span>
+      <span>&middot;</span>
+      <span>5&ndash;11 December 2026</span>
+      <span>&middot;</span>
+      <span><b>799 commits</b> &middot; 21 of 72 repos</span>
+    </div>
+    <h1>No machine<br>is <span class="lo">foreign</span></h1>
+    <hr class="rule-fire">
+    <p class="standfirst">On Tuesday a palmOne Tungsten|E2 from 2005 booted Modus from its SD card
+    into a desk of nine applications under the pen. By Wednesday a new game engine, stage, was
+    running in VR as a Meta Quest 2&rsquo;s own app. Between them, the ThinkPad joined a WiFi
+    network through a driver written in Lisp, Windows apps got Windows&rsquo; own controls, and the
+    ANSI conformance gate was found to have been passing tests it never ran. It now passes all of
+    them. At 799 commits, this is the busiest week the archive has counted.</p>
+
+    <div class="tally">
+      <div><span class="n">799</span><span class="l">Commits</span></div>
+      <div><span class="n">21</span><span class="l">Repositories</span></div>
+      <div><span class="n">2</span><span class="l">New this week</span></div>
+      <div><span class="n">65</span><span class="l">Green, of 73</span></div>
+      <div><span class="n">6</span><span class="l">Without CI</span></div>
+    </div>
+  </header>
+
+  <section>
+    <div class="sec-head">
+      <span class="sec-eyebrow"><em>modus</em>, <em>vessel</em> &nbsp;/&nbsp; 7&ndash;11 December</span>
+      <h2>A Palm, under the pen</h2>
+    </div>
+
+    <figure class="plate inset" style="max-width:600px">
+      <img src="../../assets/img/palm-tungsten-e2-2026-12-08.jpg" width="1050" height="1400"
+           alt="A palmOne Tungsten E2 lying on a ThinkPad keyboard, its stylus across the screen. The screen shows a Home tab, the time 18:05, and icons labelled Clock, Date, Memo, Calc, Sketch, Lisp, Prefs and Digitizer; below it, the device's silk-screened writing area.">
+      <figcaption><b>Modus on a Tungsten|E2.</b> The desk&rsquo;s launcher on the real device,
+      with Lisp among the applications, and no Palm OS running underneath.
+      <span class="prov">photograph by the author, 8 December 2026</span></figcaption>
+    </figure>
+
+    <p>The Palm began on the 7th as a board in QEMU, a PXA255 like the E2&rsquo;s, and was on
+    the device the next day. Cocoboot loads the image from the card. The boot stub then takes
+    over the screen at its first instruction and paints a coloured band for each stage it
+    passes, because the device has no serial console and the last band is the only way to see
+    where a boot stopped. The real E2 has 16&nbsp;MB, half what the code first assumed.</p>
+
+    <p>Its desk is drawn straight into the frame the LCD reads: Clock (glass&rsquo;s station
+    clock), Date, Memo, Calc in exact rationals, Sketch, a Lisp REPL with an on-screen keyboard,
+    Prefs, Info and Digitizer, which calibrates the pen. Memos, the last sketch and the
+    calibration are kept on the SD card. Handwriting came the same day, one stroke a
+    character against the desk&rsquo;s own alphabet; a simulated hand writing every character
+    200 times is read right 98% of the time for letters and 99.6% for digits. By Friday there
+    was <code>MODUS.PRC</code>, a Palm OS application that starts Modus when tapped, a way back
+    to Palm OS from Prefs, and an image paged in from LZ4, 7.3&nbsp;MB instead of 14.7, using the
+    demand paging written for the Nokia 105 on the 5th. USB, the card as a USB disk and
+    the REPL over a USB serial port, Bluetooth keyboards, and IP over Bluetooth have so far run
+    under QEMU&rsquo;s model of the hardware.</p>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <span class="sec-eyebrow"><em>stage</em>, <em>vessel</em> &nbsp;/&nbsp; 8&ndash;10 December</span>
+      <h2>A game engine, in a headset</h2>
+    </div>
+
+    <p><b>stage</b>, new on the 8th, is a game engine shaped like Unity&rsquo;s, in portable
+    Common Lisp: scenes, game objects and components, physics, animation, particles, audio,
+    glTF, and a renderer that draws in software or through kiln&rsquo;s GPU layer. The same day
+    it gained VR, through a new kiln-xr on OpenXR, and became a Quest&rsquo;s own app, on
+    OpenGL&nbsp;ES. On the 9th hands arrived: grab and throw, a pointer beam, teleport
+    and snap turn, and bare hands where the headset tracks them.</p>
+
+    <figure class="plate inset">
+      <img src="../../assets/img/quest-2-2026-12-09.jpg" width="1400" height="1050"
+           alt="A white Meta Quest 2 headset with an aftermarket head strap, lying on a white surface.">
+      <figcaption><b>A Meta Quest 2.</b> Posted with the note <em>no machine is foreign to
+      us</em>. stage&rsquo;s playground now runs on one as a standalone app.
+      <span class="prov">photograph by the author, 9 December 2026</span></figcaption>
+    </figure>
+
+    <p>The real headset then taught it things. The launcher failed to load until the link
+    stopped expecting a runtime library the Quest doesn&rsquo;t have. The headset ran at 72&nbsp;Hz
+    because nothing asked it for 90. A profile taken on the Quest 2 found 16% of each frame going
+    to asking Android for its game controllers, and 1.2&nbsp;ms to finding the audio listener;
+    both are now looked up once. On the Pi&nbsp;5, tenuring the heap at the first real scene
+    cut the collector&rsquo;s pauses from about 25&nbsp;ms to about 2.</p>
+
+    <p>All of that stands on an Android host that vessel built out in two days: the GPU on
+    OpenGL&nbsp;ES&nbsp;3.1, Android&rsquo;s own views for kiln&rsquo;s native controls, the
+    camera, speech, location, notifications, game controllers and Bluetooth LE, and the Modus
+    image running inside the app&rsquo;s own process.</p>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <span class="sec-eyebrow"><em>vessel</em>, <em>modus</em>, <em>illatio</em> &nbsp;/&nbsp; 6&ndash;11 December</span>
+      <h2>WiFi on the ThinkPad, XAML on Windows</h2>
+    </div>
+
+    <p>The ThinkPad T420&rsquo;s Intel 6205 came up in a driver written in Lisp from the
+    firmware&rsquo;s first <em>ALIVE</em>: calibration, then a scan that found 15 networks on the
+    real card, then transmit, a WPA2-PSK supplicant of Modus&rsquo;s own, and IP over WiFi. The
+    T420&rsquo;s desk also gained a data volume with Files to browse it, Paint, the station
+    clock, the generational collector, preemptive threads on bare x86-64, and, on Friday, the
+    nostr gateway running inside the desk itself.</p>
+
+    <p>On Windows, Modus now reads the Windows Runtime&rsquo;s own metadata files and calls any
+    of it by name, as it calls Objective-C on a Mac. Through that, kiln&rsquo;s native controls
+    became Windows&rsquo; own XAML controls, with dark menus, custom window chrome and alerts as
+    content dialogs. illatio ran its dense models on Direct3D&nbsp;11 through the same GPU layer:
+    on Windows&rsquo; software rasterizer, Qwen2.5-0.5B gives the same 16 tokens as the CPU path
+    on SBCL.</p>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <span class="sec-eyebrow"><em>modus</em> &nbsp;/&nbsp; 8&ndash;9 December</span>
+      <h2>The whole suite, this time</h2>
+    </div>
+
+    <p>For months Modus has reported passing every test in the upstream ANSI Common Lisp suite.
+    On the 8th it turned out that was not quite true. In April, before Modus had a condition
+    system, six of the suite&rsquo;s own macros were stubbed out in the compiler. Since then
+    about 2,600 assertions that an error is signalled had passed without running, and 253 tests
+    were never defined. The <em>21,681 of 21,681</em> was hollow.</p>
+
+    <p>The stubs are gone, and the suite is now reported as its pinned commit defines it. By
+    the 9th all six hosted CLIs (x86-64, AArch64, i386, ARM32, RV32 and RV64) passed
+    <b>21,944 of 21,944</b>. Getting there made Modus strict everywhere: every function in the
+    image checks its argument count, and the image&rsquo;s own code gets the same type checks as
+    code compiled at run time. The strictness also turned up three older bugs in threads and
+    actors.</p>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <span class="sec-eyebrow"><em>apothecary</em>, <em>natrium</em> &nbsp;/&nbsp; 10&ndash;11 December</span>
+      <h2>A coin&rsquo;s node, in Lisp</h2>
+    </div>
+
+    <p><b>apothecary</b>, whose first commits are from the 10th, is a full node, miner and wallet
+    for Scruple, a proof-of-work coin named for an apothecary&rsquo;s weight. Its RandomX is Lisp, with
+    native code generated per program on SBCL&rsquo;s x86-64 and arm64 and on Modus&rsquo;s
+    x86-64. The README says a fresh node syncs mainnet from the public seeds and tracks the
+    reference node&rsquo;s tip, UTXO set and difficulty exactly. The author&rsquo;s benchmark on an
+    AMD EPYC put it at 2.68&nbsp;ms a hash on eight threads against the reference&rsquo;s 3.08,
+    and level at 48. Its README opens with <em>caveat emptor</em>.</p>
+
+    <p>Its cryptography went into natrium: SQIsign keygen and signing byte-identical to
+    sqisign-rs, Argon2, BLAKE2b and BLAKE3. natrium also took in secp256k1-fast with its
+    history, so that repository is now a shim.</p>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <span class="sec-eyebrow">the gates &nbsp;/&nbsp; 12 December</span>
+      <h2>Sixty-five green</h2>
+    </div>
+
+    <p>When this was written, 65 of the organisation&rsquo;s 73 repositories were green.
+    cl-consensus, last week&rsquo;s stale sibling list, is among them. The two red are the same two
+    genuine test failures as last week, in glass-mcclim and sqlite-pure. Six have no CI,
+    among them apothecary and fs-ext4, both new.</p>
+  </section>
+
+  <footer>
+    <p><strong>Method.</strong> Commits by <em>author</em> date, 5 to 11 December 2026, across the
+    72 repositories cloned from the modus-lisp organisation, counting each repository&rsquo;s
+    default branch as the union of the local branch and <code>origin/</code>. Produced with
+    <code>bin/week 2026-12-12 --log</code>. 65 commits on unmerged branches are not counted.
+    fs-ext4, an ext2/3/4 reader and writer, joined the organisation on the 12th with no commits
+    in this span; it belongs to next week. The Palm&rsquo;s boot, desk, card and handwriting ran
+    on the real device; its USB and Bluetooth ran in QEMU. The Quest 2 and the T420&rsquo;s WiFi
+    card are real hardware. Figures are the repositories&rsquo; own, from commit bodies and
+    READMEs. The green and failing figures count the organisation&rsquo;s 73 repositories, which
+    includes the profile repository this ledger does not.</p>
+    <p><strong>Outside the log.</strong> The author&rsquo;s nostr notes were read with
+    <code>bin/notes 2026-12-12</code>. The photographs of the Palm and the Quest, the title and
+    apothecary&rsquo;s benchmark are from them.</p>
+    <p><a href="../">&larr; All issues</a> &middot; <a href="../../">crier</a></p>
+  </footer>
+
+</div>
+</body>
+</html>

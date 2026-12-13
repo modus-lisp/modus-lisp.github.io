@@ -4,7 +4,7 @@
   "home": "https://modus-lisp.github.io/",
   "feed": "https://modus-lisp.github.io/feed.xml",
   "generated_from": "the site's own HTML, by bin/mirror",
-  "count": 39,
+  "count": 40,
   "issues": [
     {
       "number": 1,
@@ -434,6 +434,17 @@
       "repos": 68,
       "url": "https://modus-lisp.github.io/issues/2026-12-05/",
       "markdown": "https://modus-lisp.github.io/issues/2026-12-05/index.md"
+    },
+    {
+      "number": 40,
+      "date": "2026-12-12",
+      "span": "5\u201311 December 2026",
+      "title": "No machine is foreign",
+      "summary": "Modus boots a real Palm Tungsten|E2 into a desk of nine applications under the pen, and stage, a new game engine, runs in VR as a Meta Quest 2\u2019s own app. The ThinkPad joins WiFi on its own driver, Windows apps get Windows\u2019 own controls, and the ANSI gate, found hollow, is passed in full. The busiest week yet: 799 commits.",
+      "commits": 799,
+      "repos": 21,
+      "url": "https://modus-lisp.github.io/issues/2026-12-12/",
+      "markdown": "https://modus-lisp.github.io/issues/2026-12-12/index.md"
     }
   ]
 }
